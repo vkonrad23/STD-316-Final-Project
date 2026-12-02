@@ -1,0 +1,78 @@
+RocketBench local Kubernetes evidence
+Captured: 2026-12-02T22:46:20.3785544+02:00
+
+--- nodes ---
+NAME                        STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                       CONTAINER-RUNTIME
+rocketbench-control-plane   Ready    control-plane   12m   v1.34.3   172.26.0.3    <none>        Debian GNU/Linux 12 (bookworm)   5.15.167.4-microsoft-standard-WSL2   containerd://2.2.0
+rocketbench-worker          Ready    <none>          12m   v1.34.3   172.26.0.2    <none>        Debian GNU/Linux 12 (bookworm)   5.15.167.4-microsoft-standard-WSL2   containerd://2.2.0
+rocketbench-worker2         Ready    <none>          12m   v1.34.3   172.26.0.4    <none>        Debian GNU/Linux 12 (bookworm)   5.15.167.4-microsoft-standard-WSL2   containerd://2.2.0
+
+--- workload and storage ---
+NAME                               READY   STATUS    RESTARTS   AGE     IP           NODE                  NOMINATED NODE   READINESS GATES
+pod/postgres-0                     1/1     Running   0          3m41s   10.244.1.3   rocketbench-worker2   <none>           <none>
+pod/rocketbench-6fff86c745-qhqlb   1/1     Running   0          2m5s    10.244.1.4   rocketbench-worker2   <none>           <none>
+pod/rocketbench-6fff86c745-vxzh2   1/1     Running   0          2m5s    10.244.2.2   rocketbench-worker    <none>           <none>
+
+NAME                  TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE     SELECTOR
+service/postgres      ClusterIP   10.96.175.234   <none>        5432/TCP       6m29s   app=postgres
+service/rocketbench   NodePort    10.96.142.187   <none>        80:30080/TCP   6m29s   app=rocketbench
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE     VOLUMEMODE
+persistentvolumeclaim/postgres-data   Bound    pvc-40130906-61ed-4123-b12b-916b7f889c5c   1Gi        RWO            standard       <unset>                 3m41s   Filesystem
+
+--- GET /health/live => 200 ---
+{"status":"alive"}
+--- GET /health/ready => 200 ---
+{"status":"ready"}
+--- POST evaluation ---
+{
+  "id": 1,
+  "design_name": "Kubernetes demo",
+  "inputs": {
+    "mass_efficiency": 75.0,
+    "reuse_readiness": 79.0,
+    "manufacturability": 84.0,
+    "reliability_readiness": 88.0,
+    "thermal_effectiveness": 82.0
+  },
+  "score": 81.2,
+  "score_band": "Promising concept",
+  "created_at": "2026-12-02T22:46:27.047131+02:00"
+}
+--- GET evaluations ---
+{
+  "id": 1,
+  "design_name": "Kubernetes demo",
+  "inputs": {
+    "mass_efficiency": 75.0,
+    "reuse_readiness": 79.0,
+    "manufacturability": 84.0,
+    "reliability_readiness": 88.0,
+    "thermal_effectiveness": 82.0
+  },
+  "score": 81.2,
+  "score_band": "Promising concept",
+  "created_at": "2026-12-02T22:46:27.047131+02:00"
+}
+--- app logs (tail 10) ---
+[pod/rocketbench-6fff86c745-vxzh2/rocketbench] INFO:     10.244.2.1:36448 - "GET /health/ready HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-vxzh2/rocketbench] INFO:     10.244.2.1:36454 - "GET /health/live HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-vxzh2/rocketbench] INFO:     10.244.2.1:36470 - "GET /health/ready HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-vxzh2/rocketbench] INFO:     10.244.2.1:43264 - "GET /health/ready HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-vxzh2/rocketbench] INFO:     10.244.2.1:43270 - "GET /health/live HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-vxzh2/rocketbench] INFO:     10.244.2.1:43286 - "GET /health/ready HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-vxzh2/rocketbench] INFO:     10.244.2.1:55718 - "GET /health/ready HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-vxzh2/rocketbench] INFO:     10.244.2.1:55720 - "GET /health/live HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-vxzh2/rocketbench] INFO:     172.26.0.3:49295 - "POST /api/evaluations HTTP/1.1" 201 Created
+[pod/rocketbench-6fff86c745-vxzh2/rocketbench] INFO:     10.244.2.1:55726 - "GET /health/ready HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-qhqlb/rocketbench] INFO:     10.244.1.1:50032 - "GET /health/ready HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-qhqlb/rocketbench] INFO:     10.244.1.1:58470 - "GET /health/ready HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-qhqlb/rocketbench] INFO:     10.244.1.1:58478 - "GET /health/live HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-qhqlb/rocketbench] INFO:     10.244.1.1:58486 - "GET /health/ready HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-qhqlb/rocketbench] INFO:     172.26.0.3:43355 - "GET /health/live HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-qhqlb/rocketbench] INFO:     10.244.1.1:59236 - "GET /health/ready HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-qhqlb/rocketbench] INFO:     172.26.0.3:44444 - "GET /health/ready HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-qhqlb/rocketbench] INFO:     10.244.1.1:59250 - "GET /health/live HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-qhqlb/rocketbench] INFO:     10.244.1.1:59258 - "GET /health/ready HTTP/1.1" 200 OK
+[pod/rocketbench-6fff86c745-qhqlb/rocketbench] INFO:     172.26.0.3:56554 - "GET /api/evaluations HTTP/1.1" 200 OK
+

@@ -1,0 +1,26 @@
+Captured samples: 107
+Result ok: 107
+Mean request latency ms: 22.1
+Maximum request latency ms: 148
+First sample UTC: 2026-12-02T21:05:49.9983425+00:00
+Last sample UTC: 2026-12-02T21:06:19.7449620+00:00
+--- Current deployment ---
+NAME          READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS    IMAGES              SELECTOR
+rocketbench   2/2     2            2           23m   rocketbench   rocketbench:local   app=rocketbench
+NAME                           READY   STATUS    RESTARTS   AGE   IP           NODE                  NOMINATED NODE   READINESS GATES
+rocketbench-6fff86c745-dh7qg   1/1     Running   0          75s   10.244.1.7   rocketbench-worker2   <none>           <none>
+rocketbench-6fff86c745-vxzh2   1/1     Running   0          23m   10.244.2.2   rocketbench-worker    <none>           <none>
+--- Recent pod events ---
+
+4m43s       Normal    Created                 pod/rocketbench-6fff86c745-bvg7t      Created container: rocketbench
+4m43s       Normal    Started                 pod/rocketbench-6fff86c745-bvg7t      Started container rocketbench
+75s         Normal    Scheduled               pod/rocketbench-6fff86c745-dh7qg      Successfully assigned rocketbench/rocketbench-6fff86c745-dh7qg to rocketbench-worker2
+75s         Normal    Killing                 pod/rocketbench-6fff86c745-bvg7t      Stopping container rocketbench
+75s         Normal    SuccessfulCreate        replicaset/rocketbench-6fff86c745     Created pod: rocketbench-6fff86c745-dh7qg
+74s         Normal    Pulled                  pod/rocketbench-6fff86c745-dh7qg      Container image "rocketbench:local" already present on machine
+74s         Normal    Started                 pod/rocketbench-6fff86c745-dh7qg      Started container rocketbench
+74s         Normal    Created                 pod/rocketbench-6fff86c745-dh7qg      Created container: rocketbench
+--- Health endpoints ---
+live HTTP 200: {"status":"alive"}
+ready HTTP 200: {"status":"ready"}
+

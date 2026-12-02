@@ -1,0 +1,98 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rocketbench-config
+  namespace: rocketbench
+data:
+  APP_ENV: course-demo
+  MODEL_VERSION: normalized-heuristic-v1
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rocketbench
+  namespace: rocketbench
+  labels:
+    app: rocketbench
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: rocketbench
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: rocketbench
+    spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels:
+                    app: rocketbench
+      containers:
+        - name: rocketbench
+          image: ghcr.io/YOUR_GITHUB_OWNER/rocketbench:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: rocketbench-config
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: rocketbench-postgres
+                  key: POSTGRES_PASSWORD
+            - name: DATABASE_URL
+              value: postgresql://rocketbench:$(POSTGRES_PASSWORD)@postgres:5432/rocketbench
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rocketbench
+  namespace: rocketbench
+  labels:
+    app: rocketbench
+spec:
+  type: NodePort
+  selector:
+    app: rocketbench
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8000
+      nodePort: 30080
+

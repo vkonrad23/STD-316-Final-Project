@@ -1,0 +1,14 @@
+Galaxy background asset
+
+m101-full-background.webp is a 4096 x 3204 WebP resized from NASA's 6000 x
+4690 pixel face-on image of the Pinwheel Galaxy, Messier 101 (M101).
+
+Source:
+https://science.nasa.gov/image-detail/m101/
+https://science.nasa.gov/wp-content/uploads/2023/04/m101-jpg.webp
+
+Image credit:
+Hubble image: NASA, ESA, K. Kuntz (JHU), F. Bresolin (University of Hawaii),
+J. Trauger (Jet Propulsion Lab), J. Mould (NOAO), Y.-H. Chu (University of
+Illinois, Urbana) and STScI; CFHT image: Canada-France-Hawaii Telescope/J.-C.
+Cuillandre/Coelum; NOAO image: G. Jacoby, B. Bohannan, M. Hanna/NOAO/AURA/NSF.
