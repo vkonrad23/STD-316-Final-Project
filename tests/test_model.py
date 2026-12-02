@@ -6,7 +6,7 @@ from app.model import ConceptInputs, score_band, score_concept
 def test_equal_inputs_keep_the_same_weighted_score() -> None:
     concept = ConceptInputs(50, 50, 50, 50, 50)
 
-    assert score_concept(concept) == 49
+    assert score_concept(concept) == 50
 
 
 def test_higher_input_increases_comparison_score() -> None:
