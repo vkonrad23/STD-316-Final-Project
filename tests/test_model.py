@@ -29,4 +29,3 @@ def test_inputs_outside_normalized_range_are_rejected() -> None:
 )
 def test_score_band(score: float, expected: str) -> None:
     assert score_band(score) == expected
-

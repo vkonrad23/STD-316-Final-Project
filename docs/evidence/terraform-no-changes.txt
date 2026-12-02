@@ -1,9 +1,9 @@
 [0m[1mkubernetes_namespace_v1.rocketbench: Refreshing state... [id=rocketbench][0m
-[0m[1mkubernetes_config_map_v1.app: Refreshing state... [id=rocketbench/rocketbench-config][0m
 [0m[1mkubernetes_persistent_volume_claim_v1.postgres: Refreshing state... [id=rocketbench/postgres-data][0m
-[0m[1mkubernetes_secret_v1.postgres: Refreshing state... [id=rocketbench/rocketbench-postgres][0m
-[0m[1mkubernetes_service_v1.app: Refreshing state... [id=rocketbench/rocketbench][0m
+[0m[1mkubernetes_config_map_v1.app: Refreshing state... [id=rocketbench/rocketbench-config][0m
 [0m[1mkubernetes_service_v1.postgres: Refreshing state... [id=rocketbench/postgres][0m
+[0m[1mkubernetes_service_v1.app: Refreshing state... [id=rocketbench/rocketbench][0m
+[0m[1mkubernetes_secret_v1.postgres: Refreshing state... [id=rocketbench/rocketbench-postgres][0m
 [0m[1mkubernetes_stateful_set_v1.postgres: Refreshing state... [id=rocketbench/postgres][0m
 [0m[1mkubernetes_deployment_v1.app: Refreshing state... [id=rocketbench/rocketbench][0m
 

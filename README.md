@@ -43,7 +43,7 @@ The application has two replicas and preferred anti-affinity across kind worker 
 Use PowerShell on Windows (or the `.sh` equivalents from WSL/Git Bash). Install kind, kubectl, and Terraform first.
 
 1. Create the cluster: `./scripts/kind-up.ps1`.
-2. Push the project to your GitHub repository and wait for the `main` workflow to publish the image to GHCR. The workflow image path is `ghcr.io/<owner>/<repository>`; use that exact path in Terraform. Make the package public for this local demo so kind can pull it without registry credentials.
+2. The `main` workflow publishes `ghcr.io/vkonrad23/std-316-final-project:latest` to GHCR. This package is public and was verified with an anonymous pull.
 3. Copy `infra/terraform/terraform.tfvars.example` to `infra/terraform/terraform.tfvars`. Replace the image with your GHCR image and use a unique local password made of URL-safe characters.
 4. Run `terraform -chdir=infra/terraform init`, `terraform -chdir=infra/terraform plan`, then `terraform -chdir=infra/terraform apply`.
 5. Open the Terraform output `local_access_url` at [http://localhost:8080](http://localhost:8080).
@@ -56,7 +56,15 @@ Terraform manages the Kubernetes resources and keeps the password out of Git. Te
 
 `.github/workflows/pipeline.yml` runs lint and unit checks on every push and pull request. The image build waits for both checks; it uses the GitHub Actions cache, uploads a JUnit test report even after failure, and pushes to GHCR only for a push to `main`.
 
-This checkout does not contain GitHub run evidence. After creating the repository, add a branch protection rule for `main`, open and review a pull request, and attach links for one red run, its fix, and the green run on `main`. The green main run is a course pass requirement. Do not claim it succeeded until it has actually run.
+Repository: [vkonrad23/STD-316-Final-Project](https://github.com/vkonrad23/STD-316-Final-Project).
+
+- Required green workflow on `main`: [run 46971079455](https://github.com/vkonrad23/STD-316-Final-Project/actions/runs/46971079455). Lint, tests and GHCR publish passed.
+- Demonstration red run: [run 46971248036](https://github.com/vkonrad23/STD-316-Final-Project/actions/runs/46971248036). The intentionally incorrect score expectation failed the tests; the report artifact uploaded and the image job was skipped.
+- Corrected PR checks: [run 46971359512](https://github.com/vkonrad23/STD-316-Final-Project/actions/runs/46971359512).
+- Pull request and correction history: [PR #1](https://github.com/vkonrad23/STD-316-Final-Project/pull/1).
+- The PR has an [author self-review comment](https://github.com/vkonrad23/STD-316-Final-Project/pull/1#issuecomment-7358930234); it is not an independent reviewer approval.
+
+The published image is `ghcr.io/vkonrad23/std-316-final-project:latest`. Its measured local size is 209 MB. The [project report](docs/project-report.md) links to the [no-change plan](docs/evidence/terraform-no-changes.txt), [destroy output](docs/evidence/terraform-destroy.txt), [GHCR deployment](docs/evidence/ghcr-deployment.txt), and [pod failover results](docs/evidence/failover-observation.txt).
 
 ## Operations and project documents
 
@@ -65,9 +73,8 @@ This checkout does not contain GitHub run evidence. After creating the repositor
 - [Project report and evidence checklist](docs/project-report.md)
 - API schema: `/docs` when the app is running
 
-The image size is intentionally reported only after a real build. Record it with `docker image ls` after the CI or local image build, then add the value and build details to the project report.
+The CI-published image was pulled from GHCR and measured at **209 MB** with `docker image ls`. The Python 3.12 slim runtime, wheel-only build stage, disabled pip cache, and removal of build wheels keep the runtime image smaller than a full Python base image.
 
 ## Limitations and cost
 
 The local kind track has no cloud or cluster charge; the estimate is **$0/month incremental infrastructure cost**, excluding the developer machine's electricity and existing connectivity. Stop the cluster when it is not in use. The app has no authentication, the database has no replication or backup policy, and the concept score has no physical validation. Those limits are documented so the demo does not overstate what the prototype proves.
-
