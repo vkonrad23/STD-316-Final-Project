@@ -1,3 +1,2 @@
-image             = "ghcr.io/YOUR_GITHUB_OWNER/rocketbench:latest"
+image             = "ghcr.io/vkonrad23/std-316-final-project:latest"
 postgres_password = "replace-with-a-local-demo-password"
-

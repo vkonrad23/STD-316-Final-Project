@@ -1,0 +1,13 @@
+Captured UTC: 2026-12-02T21:14:23.2769566+00:00
+deployment "rocketbench" successfully rolled out
+NAME          READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS    IMAGES                                           SELECTOR
+rocketbench   2/2     2            2           30m   rocketbench   ghcr.io/vkonrad23/std-316-final-project:latest   app=rocketbench
+NAME                          READY   STATUS    RESTARTS   AGE     IP           NODE                  NOMINATED NODE   READINESS GATES
+rocketbench-d6d748c5d-vbh7b   1/1     Running   0          103s    10.244.1.8   rocketbench-worker2   <none>           <none>
+rocketbench-d6d748c5d-zhch9   1/1     Running   0          2m26s   10.244.2.3   rocketbench-worker    <none>           <none>
+Configured app image: ghcr.io/vkonrad23/std-316-final-project:latest
+ghcr.io/vkonrad23/std-316-final-project:latest 209MB
+live HTTP 200: {"status":"alive"}
+ready HTTP 200: {"status":"ready"}
+Persisted evaluations returned: 1
+Latest evaluation: Kubernetes demo, score 81.2

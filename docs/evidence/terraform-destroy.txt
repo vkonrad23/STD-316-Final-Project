@@ -1,0 +1,605 @@
+[0m[1mkubernetes_namespace_v1.rocketbench: Refreshing state... [id=rocketbench][0m
+[0m[1mkubernetes_persistent_volume_claim_v1.postgres: Refreshing state... [id=rocketbench/postgres-data][0m
+[0m[1mkubernetes_service_v1.postgres: Refreshing state... [id=rocketbench/postgres][0m
+[0m[1mkubernetes_service_v1.app: Refreshing state... [id=rocketbench/rocketbench][0m
+[0m[1mkubernetes_config_map_v1.app: Refreshing state... [id=rocketbench/rocketbench-config][0m
+[0m[1mkubernetes_secret_v1.postgres: Refreshing state... [id=rocketbench/rocketbench-postgres][0m
+[0m[1mkubernetes_stateful_set_v1.postgres: Refreshing state... [id=rocketbench/postgres][0m
+[0m[1mkubernetes_deployment_v1.app: Refreshing state... [id=rocketbench/rocketbench][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [31m-[0m destroy[0m
+
+Terraform will perform the following actions:
+
+[1m  # kubernetes_config_map_v1.app[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "kubernetes_config_map_v1" "app" {
+      [31m-[0m[0m binary_data = {} [90m-> null[0m[0m
+      [31m-[0m[0m data        = {
+          [31m-[0m[0m "APP_ENV"       = "course-demo"
+          [31m-[0m[0m "MODEL_VERSION" = "normalized-heuristic-v1"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m id          = "rocketbench/rocketbench-config" [90m-> null[0m[0m
+      [31m-[0m[0m immutable   = false [90m-> null[0m[0m
+
+      [31m-[0m[0m metadata {
+          [31m-[0m[0m annotations      = {} [90m-> null[0m[0m
+          [31m-[0m[0m generation       = 0 [90m-> null[0m[0m
+          [31m-[0m[0m labels           = {} [90m-> null[0m[0m
+          [31m-[0m[0m name             = "rocketbench-config" [90m-> null[0m[0m
+          [31m-[0m[0m namespace        = "rocketbench" [90m-> null[0m[0m
+          [31m-[0m[0m resource_version = "1055" [90m-> null[0m[0m
+          [31m-[0m[0m uid              = "a8ef9ff7-02ea-43e8-897a-7ae8f4112df3" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+    }
+
+[1m  # kubernetes_deployment_v1.app[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "kubernetes_deployment_v1" "app" {
+      [31m-[0m[0m id               = "rocketbench/rocketbench" [90m-> null[0m[0m
+      [31m-[0m[0m wait_for_rollout = true [90m-> null[0m[0m
+
+      [31m-[0m[0m metadata {
+          [31m-[0m[0m annotations      = {} [90m-> null[0m[0m
+          [31m-[0m[0m generation       = 2 [90m-> null[0m[0m
+          [31m-[0m[0m labels           = {
+              [31m-[0m[0m "app" = "rocketbench"
+            } [90m-> null[0m[0m
+          [31m-[0m[0m name             = "rocketbench" [90m-> null[0m[0m
+          [31m-[0m[0m namespace        = "rocketbench" [90m-> null[0m[0m
+          [31m-[0m[0m resource_version = "4340" [90m-> null[0m[0m
+          [31m-[0m[0m uid              = "d40ce78a-ca00-4abc-b078-78fa0852f467" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m spec {
+          [31m-[0m[0m min_ready_seconds         = 0 [90m-> null[0m[0m
+          [31m-[0m[0m paused                    = false [90m-> null[0m[0m
+          [31m-[0m[0m progress_deadline_seconds = 600 [90m-> null[0m[0m
+          [31m-[0m[0m replicas                  = "2" [90m-> null[0m[0m
+          [31m-[0m[0m revision_history_limit    = 3 [90m-> null[0m[0m
+
+          [31m-[0m[0m selector {
+              [31m-[0m[0m match_labels = {
+                  [31m-[0m[0m "app" = "rocketbench"
+                } [90m-> null[0m[0m
+            }
+
+          [31m-[0m[0m strategy {
+              [31m-[0m[0m type = "RollingUpdate" [90m-> null[0m[0m
+
+              [31m-[0m[0m rolling_update {
+                  [31m-[0m[0m max_surge       = "1" [90m-> null[0m[0m
+                  [31m-[0m[0m max_unavailable = "0" [90m-> null[0m[0m
+                }
+            }
+
+          [31m-[0m[0m template {
+              [31m-[0m[0m metadata {
+                  [31m-[0m[0m annotations      = {} [90m-> null[0m[0m
+                  [31m-[0m[0m generation       = 0 [90m-> null[0m[0m
+                  [31m-[0m[0m labels           = {
+                      [31m-[0m[0m "app" = "rocketbench"
+                    } [90m-> null[0m[0m
+                    name             = [90mnull[0m[0m
+                    [90m# (4 unchanged attributes hidden)[0m[0m
+                }
+              [31m-[0m[0m spec {
+                  [31m-[0m[0m active_deadline_seconds          = 0 [90m-> null[0m[0m
+                  [31m-[0m[0m automount_service_account_token  = true [90m-> null[0m[0m
+                  [31m-[0m[0m dns_policy                       = "ClusterFirst" [90m-> null[0m[0m
+                  [31m-[0m[0m enable_service_links             = true [90m-> null[0m[0m
+                  [31m-[0m[0m host_ipc                         = false [90m-> null[0m[0m
+                  [31m-[0m[0m host_network                     = false [90m-> null[0m[0m
+                  [31m-[0m[0m host_pid                         = false [90m-> null[0m[0m
+                  [31m-[0m[0m node_selector                    = {} [90m-> null[0m[0m
+                  [31m-[0m[0m restart_policy                   = "Always" [90m-> null[0m[0m
+                  [31m-[0m[0m scheduler_name                   = "default-scheduler" [90m-> null[0m[0m
+                  [31m-[0m[0m share_process_namespace          = false [90m-> null[0m[0m
+                  [31m-[0m[0m termination_grace_period_seconds = 30 [90m-> null[0m[0m
+                    [90m# (6 unchanged attributes hidden)[0m[0m
+
+                  [31m-[0m[0m affinity {
+                      [31m-[0m[0m pod_anti_affinity {
+                          [31m-[0m[0m preferred_during_scheduling_ignored_during_execution {
+                              [31m-[0m[0m weight = 100 [90m-> null[0m[0m
+
+                              [31m-[0m[0m pod_affinity_term {
+                                  [31m-[0m[0m namespaces   = [] [90m-> null[0m[0m
+                                  [31m-[0m[0m topology_key = "kubernetes.io/hostname" [90m-> null[0m[0m
+
+                                  [31m-[0m[0m label_selector {
+                                      [31m-[0m[0m match_labels = {
+                                          [31m-[0m[0m "app" = "rocketbench"
+                                        } [90m-> null[0m[0m
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                  [31m-[0m[0m container {
+                      [31m-[0m[0m args                       = [] [90m-> null[0m[0m
+                      [31m-[0m[0m command                    = [] [90m-> null[0m[0m
+                      [31m-[0m[0m image                      = "ghcr.io/vkonrad23/std-316-final-project:latest" [90m-> null[0m[0m
+                      [31m-[0m[0m image_pull_policy          = "IfNotPresent" [90m-> null[0m[0m
+                      [31m-[0m[0m name                       = "rocketbench" [90m-> null[0m[0m
+                      [31m-[0m[0m stdin                      = false [90m-> null[0m[0m
+                      [31m-[0m[0m stdin_once                 = false [90m-> null[0m[0m
+                      [31m-[0m[0m termination_message_path   = "/dev/termination-log" [90m-> null[0m[0m
+                      [31m-[0m[0m termination_message_policy = "File" [90m-> null[0m[0m
+                      [31m-[0m[0m tty                        = false [90m-> null[0m[0m
+                        [90m# (1 unchanged attribute hidden)[0m[0m
+
+                      [31m-[0m[0m env {
+                          [31m-[0m[0m name  = "POSTGRES_PASSWORD" [90m-> null[0m[0m
+                            [90m# (1 unchanged attribute hidden)[0m[0m
+
+                          [31m-[0m[0m value_from {
+                              [31m-[0m[0m secret_key_ref {
+                                  [31m-[0m[0m key      = "POSTGRES_PASSWORD" [90m-> null[0m[0m
+                                  [31m-[0m[0m name     = "rocketbench-postgres" [90m-> null[0m[0m
+                                  [31m-[0m[0m optional = false [90m-> null[0m[0m
+                                }
+                            }
+                        }
+                      [31m-[0m[0m env {
+                          [31m-[0m[0m name  = "DATABASE_URL" [90m-> null[0m[0m
+                          [31m-[0m[0m value = "postgresql://rocketbench:$(POSTGRES_PASSWORD)@postgres:5432/rocketbench" [90m-> null[0m[0m
+                        }
+
+                      [31m-[0m[0m env_from {
+                            [90m# (1 unchanged attribute hidden)[0m[0m
+
+                          [31m-[0m[0m config_map_ref {
+                              [31m-[0m[0m name     = "rocketbench-config" [90m-> null[0m[0m
+                              [31m-[0m[0m optional = false [90m-> null[0m[0m
+                            }
+                        }
+
+                      [31m-[0m[0m liveness_probe {
+                          [31m-[0m[0m failure_threshold     = 3 [90m-> null[0m[0m
+                          [31m-[0m[0m initial_delay_seconds = 10 [90m-> null[0m[0m
+                          [31m-[0m[0m period_seconds        = 10 [90m-> null[0m[0m
+                          [31m-[0m[0m success_threshold     = 1 [90m-> null[0m[0m
+                          [31m-[0m[0m timeout_seconds       = 3 [90m-> null[0m[0m
+
+                          [31m-[0m[0m http_get {
+                              [31m-[0m[0m path   = "/health/live" [90m-> null[0m[0m
+                              [31m-[0m[0m port   = "http" [90m-> null[0m[0m
+                              [31m-[0m[0m scheme = "HTTP" [90m-> null[0m[0m
+                                [90m# (1 unchanged attribute hidden)[0m[0m
+                            }
+                        }
+
+                      [31m-[0m[0m port {
+                          [31m-[0m[0m container_port = 8000 [90m-> null[0m[0m
+                          [31m-[0m[0m host_port      = 0 [90m-> null[0m[0m
+                          [31m-[0m[0m name           = "http" [90m-> null[0m[0m
+                          [31m-[0m[0m protocol       = "TCP" [90m-> null[0m[0m
+                            [90m# (1 unchanged attribute hidden)[0m[0m
+                        }
+
+                      [31m-[0m[0m readiness_probe {
+                          [31m-[0m[0m failure_threshold     = 3 [90m-> null[0m[0m
+                          [31m-[0m[0m initial_delay_seconds = 5 [90m-> null[0m[0m
+                          [31m-[0m[0m period_seconds        = 5 [90m-> null[0m[0m
+                          [31m-[0m[0m success_threshold     = 1 [90m-> null[0m[0m
+                          [31m-[0m[0m timeout_seconds       = 3 [90m-> null[0m[0m
+
+                          [31m-[0m[0m http_get {
+                              [31m-[0m[0m path   = "/health/ready" [90m-> null[0m[0m
+                              [31m-[0m[0m port   = "http" [90m-> null[0m[0m
+                              [31m-[0m[0m scheme = "HTTP" [90m-> null[0m[0m
+                                [90m# (1 unchanged attribute hidden)[0m[0m
+                            }
+                        }
+
+                      [31m-[0m[0m resources {
+                          [31m-[0m[0m limits   = {
+                              [31m-[0m[0m "cpu"    = "500m"
+                              [31m-[0m[0m "memory" = "256Mi"
+                            } [90m-> null[0m[0m
+                          [31m-[0m[0m requests = {
+                              [31m-[0m[0m "cpu"    = "100m"
+                              [31m-[0m[0m "memory" = "128Mi"
+                            } [90m-> null[0m[0m
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+[1m  # kubernetes_namespace_v1.rocketbench[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "kubernetes_namespace_v1" "rocketbench" {
+      [31m-[0m[0m id                               = "rocketbench" [90m-> null[0m[0m
+      [31m-[0m[0m wait_for_default_service_account = false [90m-> null[0m[0m
+
+      [31m-[0m[0m metadata {
+          [31m-[0m[0m annotations      = {} [90m-> null[0m[0m
+          [31m-[0m[0m generation       = 0 [90m-> null[0m[0m
+          [31m-[0m[0m labels           = {
+              [31m-[0m[0m "app"         = "rocketbench"
+              [31m-[0m[0m "environment" = "course-demo"
+            } [90m-> null[0m[0m
+          [31m-[0m[0m name             = "rocketbench" [90m-> null[0m[0m
+          [31m-[0m[0m resource_version = "1052" [90m-> null[0m[0m
+          [31m-[0m[0m uid              = "afb3ad62-239c-48c1-9767-80500e6f65e1" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+    }
+
+[1m  # kubernetes_persistent_volume_claim_v1.postgres[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "kubernetes_persistent_volume_claim_v1" "postgres" {
+      [31m-[0m[0m id               = "rocketbench/postgres-data" [90m-> null[0m[0m
+      [31m-[0m[0m wait_until_bound = false [90m-> null[0m[0m
+
+      [31m-[0m[0m metadata {
+          [31m-[0m[0m annotations      = {} [90m-> null[0m[0m
+          [31m-[0m[0m generation       = 0 [90m-> null[0m[0m
+          [31m-[0m[0m labels           = {} [90m-> null[0m[0m
+          [31m-[0m[0m name             = "postgres-data" [90m-> null[0m[0m
+          [31m-[0m[0m namespace        = "rocketbench" [90m-> null[0m[0m
+          [31m-[0m[0m resource_version = "1365" [90m-> null[0m[0m
+          [31m-[0m[0m uid              = "40130906-61ed-4123-b12b-916b7f889c5c" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m spec {
+          [31m-[0m[0m access_modes       = [
+              [31m-[0m[0m "ReadWriteOnce",
+            ] [90m-> null[0m[0m
+          [31m-[0m[0m storage_class_name = "standard" [90m-> null[0m[0m
+          [31m-[0m[0m volume_mode        = "Filesystem" [90m-> null[0m[0m
+          [31m-[0m[0m volume_name        = "pvc-40130906-61ed-4123-b12b-916b7f889c5c" [90m-> null[0m[0m
+
+          [31m-[0m[0m resources {
+              [31m-[0m[0m limits   = {} [90m-> null[0m[0m
+              [31m-[0m[0m requests = {
+                  [31m-[0m[0m "storage" = "1Gi"
+                } [90m-> null[0m[0m
+            }
+        }
+    }
+
+[1m  # kubernetes_secret_v1.postgres[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "kubernetes_secret_v1" "postgres" {
+      [31m-[0m[0m binary_data_wo                 = (write-only attribute) [90m-> null[0m[0m
+      [31m-[0m[0m data                           = (sensitive value) [90m-> null[0m[0m
+      [31m-[0m[0m data_wo                        = (write-only attribute) [90m-> null[0m[0m
+      [31m-[0m[0m id                             = "rocketbench/rocketbench-postgres" [90m-> null[0m[0m
+      [31m-[0m[0m immutable                      = false [90m-> null[0m[0m
+      [31m-[0m[0m type                           = "Opaque" [90m-> null[0m[0m
+      [31m-[0m[0m wait_for_service_account_token = true [90m-> null[0m[0m
+
+      [31m-[0m[0m metadata {
+          [31m-[0m[0m annotations      = {} [90m-> null[0m[0m
+          [31m-[0m[0m generation       = 0 [90m-> null[0m[0m
+          [31m-[0m[0m labels           = {} [90m-> null[0m[0m
+          [31m-[0m[0m name             = "rocketbench-postgres" [90m-> null[0m[0m
+          [31m-[0m[0m namespace        = "rocketbench" [90m-> null[0m[0m
+          [31m-[0m[0m resource_version = "1056" [90m-> null[0m[0m
+          [31m-[0m[0m uid              = "4dbcaf66-5f08-48c0-9c00-3d64c13067fd" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+    }
+
+[1m  # kubernetes_service_v1.app[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "kubernetes_service_v1" "app" {
+      [31m-[0m[0m id                     = "rocketbench/rocketbench" [90m-> null[0m[0m
+      [31m-[0m[0m status                 = [
+          [31m-[0m[0m {
+              [31m-[0m[0m load_balancer = [
+                  [31m-[0m[0m {
+                      [31m-[0m[0m ingress = []
+                    },
+                ]
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m wait_for_load_balancer = true [90m-> null[0m[0m
+
+      [31m-[0m[0m metadata {
+          [31m-[0m[0m annotations      = {} [90m-> null[0m[0m
+          [31m-[0m[0m generation       = 0 [90m-> null[0m[0m
+          [31m-[0m[0m labels           = {
+              [31m-[0m[0m "app" = "rocketbench"
+            } [90m-> null[0m[0m
+          [31m-[0m[0m name             = "rocketbench" [90m-> null[0m[0m
+          [31m-[0m[0m namespace        = "rocketbench" [90m-> null[0m[0m
+          [31m-[0m[0m resource_version = "1061" [90m-> null[0m[0m
+          [31m-[0m[0m uid              = "c19d2137-dc41-4078-9fb1-43ed2fe650d4" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m spec {
+          [31m-[0m[0m allocate_load_balancer_node_ports = true [90m-> null[0m[0m
+          [31m-[0m[0m cluster_ip                        = "10.96.142.187" [90m-> null[0m[0m
+          [31m-[0m[0m cluster_ips                       = [
+              [31m-[0m[0m "10.96.142.187",
+            ] [90m-> null[0m[0m
+          [31m-[0m[0m external_ips                      = [] [90m-> null[0m[0m
+          [31m-[0m[0m external_traffic_policy           = "Cluster" [90m-> null[0m[0m
+          [31m-[0m[0m health_check_node_port            = 0 [90m-> null[0m[0m
+          [31m-[0m[0m internal_traffic_policy           = "Cluster" [90m-> null[0m[0m
+          [31m-[0m[0m ip_families                       = [
+              [31m-[0m[0m "IPv4",
+            ] [90m-> null[0m[0m
+          [31m-[0m[0m ip_family_policy                  = "SingleStack" [90m-> null[0m[0m
+          [31m-[0m[0m load_balancer_source_ranges       = [] [90m-> null[0m[0m
+          [31m-[0m[0m publish_not_ready_addresses       = false [90m-> null[0m[0m
+          [31m-[0m[0m selector                          = {
+              [31m-[0m[0m "app" = "rocketbench"
+            } [90m-> null[0m[0m
+          [31m-[0m[0m session_affinity                  = "None" [90m-> null[0m[0m
+          [31m-[0m[0m type                              = "NodePort" [90m-> null[0m[0m
+            [90m# (3 unchanged attributes hidden)[0m[0m
+
+          [31m-[0m[0m port {
+              [31m-[0m[0m name         = "http" [90m-> null[0m[0m
+              [31m-[0m[0m node_port    = 30080 [90m-> null[0m[0m
+              [31m-[0m[0m port         = 80 [90m-> null[0m[0m
+              [31m-[0m[0m protocol     = "TCP" [90m-> null[0m[0m
+              [31m-[0m[0m target_port  = "8000" [90m-> null[0m[0m
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            }
+        }
+    }
+
+[1m  # kubernetes_service_v1.postgres[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "kubernetes_service_v1" "postgres" {
+      [31m-[0m[0m id                     = "rocketbench/postgres" [90m-> null[0m[0m
+      [31m-[0m[0m status                 = [
+          [31m-[0m[0m {
+              [31m-[0m[0m load_balancer = [
+                  [31m-[0m[0m {
+                      [31m-[0m[0m ingress = []
+                    },
+                ]
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m wait_for_load_balancer = true [90m-> null[0m[0m
+
+      [31m-[0m[0m metadata {
+          [31m-[0m[0m annotations      = {} [90m-> null[0m[0m
+          [31m-[0m[0m generation       = 0 [90m-> null[0m[0m
+          [31m-[0m[0m labels           = {
+              [31m-[0m[0m "app" = "postgres"
+            } [90m-> null[0m[0m
+          [31m-[0m[0m name             = "postgres" [90m-> null[0m[0m
+          [31m-[0m[0m namespace        = "rocketbench" [90m-> null[0m[0m
+          [31m-[0m[0m resource_version = "1062" [90m-> null[0m[0m
+          [31m-[0m[0m uid              = "a9544b4a-3bde-44de-8a2c-be4963273379" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m spec {
+          [31m-[0m[0m allocate_load_balancer_node_ports = true [90m-> null[0m[0m
+          [31m-[0m[0m cluster_ip                        = "10.96.175.234" [90m-> null[0m[0m
+          [31m-[0m[0m cluster_ips                       = [
+              [31m-[0m[0m "10.96.175.234",
+            ] [90m-> null[0m[0m
+          [31m-[0m[0m external_ips                      = [] [90m-> null[0m[0m
+          [31m-[0m[0m health_check_node_port            = 0 [90m-> null[0m[0m
+          [31m-[0m[0m internal_traffic_policy           = "Cluster" [90m-> null[0m[0m
+          [31m-[0m[0m ip_families                       = [
+              [31m-[0m[0m "IPv4",
+            ] [90m-> null[0m[0m
+          [31m-[0m[0m ip_family_policy                  = "SingleStack" [90m-> null[0m[0m
+          [31m-[0m[0m load_balancer_source_ranges       = [] [90m-> null[0m[0m
+          [31m-[0m[0m publish_not_ready_addresses       = false [90m-> null[0m[0m
+          [31m-[0m[0m selector                          = {
+              [31m-[0m[0m "app" = "postgres"
+            } [90m-> null[0m[0m
+          [31m-[0m[0m session_affinity                  = "None" [90m-> null[0m[0m
+          [31m-[0m[0m type                              = "ClusterIP" [90m-> null[0m[0m
+            [90m# (4 unchanged attributes hidden)[0m[0m
+
+          [31m-[0m[0m port {
+              [31m-[0m[0m name         = "postgres" [90m-> null[0m[0m
+              [31m-[0m[0m node_port    = 0 [90m-> null[0m[0m
+              [31m-[0m[0m port         = 5432 [90m-> null[0m[0m
+              [31m-[0m[0m protocol     = "TCP" [90m-> null[0m[0m
+              [31m-[0m[0m target_port  = "5432" [90m-> null[0m[0m
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            }
+        }
+    }
+
+[1m  # kubernetes_stateful_set_v1.postgres[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "kubernetes_stateful_set_v1" "postgres" {
+      [31m-[0m[0m id               = "rocketbench/postgres" [90m-> null[0m[0m
+      [31m-[0m[0m wait_for_rollout = true [90m-> null[0m[0m
+
+      [31m-[0m[0m metadata {
+          [31m-[0m[0m annotations      = {} [90m-> null[0m[0m
+          [31m-[0m[0m generation       = 1 [90m-> null[0m[0m
+          [31m-[0m[0m labels           = {
+              [31m-[0m[0m "app" = "postgres"
+            } [90m-> null[0m[0m
+          [31m-[0m[0m name             = "postgres" [90m-> null[0m[0m
+          [31m-[0m[0m namespace        = "rocketbench" [90m-> null[0m[0m
+          [31m-[0m[0m resource_version = "1505" [90m-> null[0m[0m
+          [31m-[0m[0m uid              = "7e2595f9-5dd0-47c3-8363-ec1ff360d0f4" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m spec {
+          [31m-[0m[0m min_ready_seconds      = 0 [90m-> null[0m[0m
+          [31m-[0m[0m pod_management_policy  = "OrderedReady" [90m-> null[0m[0m
+          [31m-[0m[0m replicas               = "1" [90m-> null[0m[0m
+          [31m-[0m[0m revision_history_limit = 0 [90m-> null[0m[0m
+          [31m-[0m[0m service_name           = "postgres" [90m-> null[0m[0m
+
+          [31m-[0m[0m persistent_volume_claim_retention_policy {
+              [31m-[0m[0m when_deleted = "Retain" [90m-> null[0m[0m
+              [31m-[0m[0m when_scaled  = "Retain" [90m-> null[0m[0m
+            }
+
+          [31m-[0m[0m selector {
+              [31m-[0m[0m match_labels = {
+                  [31m-[0m[0m "app" = "postgres"
+                } [90m-> null[0m[0m
+            }
+
+          [31m-[0m[0m template {
+              [31m-[0m[0m metadata {
+                  [31m-[0m[0m annotations      = {} [90m-> null[0m[0m
+                  [31m-[0m[0m generation       = 0 [90m-> null[0m[0m
+                  [31m-[0m[0m labels           = {
+                      [31m-[0m[0m "app" = "postgres"
+                    } [90m-> null[0m[0m
+                    name             = [90mnull[0m[0m
+                    [90m# (4 unchanged attributes hidden)[0m[0m
+                }
+              [31m-[0m[0m spec {
+                  [31m-[0m[0m active_deadline_seconds          = 0 [90m-> null[0m[0m
+                  [31m-[0m[0m automount_service_account_token  = true [90m-> null[0m[0m
+                  [31m-[0m[0m dns_policy                       = "ClusterFirst" [90m-> null[0m[0m
+                  [31m-[0m[0m enable_service_links             = true [90m-> null[0m[0m
+                  [31m-[0m[0m host_ipc                         = false [90m-> null[0m[0m
+                  [31m-[0m[0m host_network                     = false [90m-> null[0m[0m
+                  [31m-[0m[0m host_pid                         = false [90m-> null[0m[0m
+                  [31m-[0m[0m node_selector                    = {} [90m-> null[0m[0m
+                  [31m-[0m[0m restart_policy                   = "Always" [90m-> null[0m[0m
+                  [31m-[0m[0m scheduler_name                   = "default-scheduler" [90m-> null[0m[0m
+                  [31m-[0m[0m share_process_namespace          = false [90m-> null[0m[0m
+                  [31m-[0m[0m termination_grace_period_seconds = 30 [90m-> null[0m[0m
+                    [90m# (6 unchanged attributes hidden)[0m[0m
+
+                  [31m-[0m[0m container {
+                      [31m-[0m[0m args                       = [] [90m-> null[0m[0m
+                      [31m-[0m[0m command                    = [] [90m-> null[0m[0m
+                      [31m-[0m[0m image                      = "postgres:16-alpine" [90m-> null[0m[0m
+                      [31m-[0m[0m image_pull_policy          = "IfNotPresent" [90m-> null[0m[0m
+                      [31m-[0m[0m name                       = "postgres" [90m-> null[0m[0m
+                      [31m-[0m[0m stdin                      = false [90m-> null[0m[0m
+                      [31m-[0m[0m stdin_once                 = false [90m-> null[0m[0m
+                      [31m-[0m[0m termination_message_path   = "/dev/termination-log" [90m-> null[0m[0m
+                      [31m-[0m[0m termination_message_policy = "File" [90m-> null[0m[0m
+                      [31m-[0m[0m tty                        = false [90m-> null[0m[0m
+                        [90m# (1 unchanged attribute hidden)[0m[0m
+
+                      [31m-[0m[0m env {
+                          [31m-[0m[0m name  = "POSTGRES_DB" [90m-> null[0m[0m
+                          [31m-[0m[0m value = "rocketbench" [90m-> null[0m[0m
+                        }
+                      [31m-[0m[0m env {
+                          [31m-[0m[0m name  = "POSTGRES_USER" [90m-> null[0m[0m
+                          [31m-[0m[0m value = "rocketbench" [90m-> null[0m[0m
+                        }
+                      [31m-[0m[0m env {
+                          [31m-[0m[0m name  = "POSTGRES_PASSWORD" [90m-> null[0m[0m
+                            [90m# (1 unchanged attribute hidden)[0m[0m
+
+                          [31m-[0m[0m value_from {
+                              [31m-[0m[0m secret_key_ref {
+                                  [31m-[0m[0m key      = "POSTGRES_PASSWORD" [90m-> null[0m[0m
+                                  [31m-[0m[0m name     = "rocketbench-postgres" [90m-> null[0m[0m
+                                  [31m-[0m[0m optional = false [90m-> null[0m[0m
+                                }
+                            }
+                        }
+
+                      [31m-[0m[0m liveness_probe {
+                          [31m-[0m[0m failure_threshold     = 3 [90m-> null[0m[0m
+                          [31m-[0m[0m initial_delay_seconds = 10 [90m-> null[0m[0m
+                          [31m-[0m[0m period_seconds        = 10 [90m-> null[0m[0m
+                          [31m-[0m[0m success_threshold     = 1 [90m-> null[0m[0m
+                          [31m-[0m[0m timeout_seconds       = 3 [90m-> null[0m[0m
+
+                          [31m-[0m[0m exec {
+                              [31m-[0m[0m command = [
+                                  [31m-[0m[0m "pg_isready",
+                                  [31m-[0m[0m "-U",
+                                  [31m-[0m[0m "rocketbench",
+                                  [31m-[0m[0m "-d",
+                                  [31m-[0m[0m "rocketbench",
+                                ] [90m-> null[0m[0m
+                            }
+                        }
+
+                      [31m-[0m[0m port {
+                          [31m-[0m[0m container_port = 5432 [90m-> null[0m[0m
+                          [31m-[0m[0m host_port      = 0 [90m-> null[0m[0m
+                          [31m-[0m[0m name           = "postgres" [90m-> null[0m[0m
+                          [31m-[0m[0m protocol       = "TCP" [90m-> null[0m[0m
+                            [90m# (1 unchanged attribute hidden)[0m[0m
+                        }
+
+                      [31m-[0m[0m readiness_probe {
+                          [31m-[0m[0m failure_threshold     = 3 [90m-> null[0m[0m
+                          [31m-[0m[0m initial_delay_seconds = 5 [90m-> null[0m[0m
+                          [31m-[0m[0m period_seconds        = 5 [90m-> null[0m[0m
+                          [31m-[0m[0m success_threshold     = 1 [90m-> null[0m[0m
+                          [31m-[0m[0m timeout_seconds       = 3 [90m-> null[0m[0m
+
+                          [31m-[0m[0m exec {
+                              [31m-[0m[0m command = [
+                                  [31m-[0m[0m "pg_isready",
+                                  [31m-[0m[0m "-U",
+                                  [31m-[0m[0m "rocketbench",
+                                  [31m-[0m[0m "-d",
+                                  [31m-[0m[0m "rocketbench",
+                                ] [90m-> null[0m[0m
+                            }
+                        }
+
+                      [31m-[0m[0m resources {
+                          [31m-[0m[0m limits   = {
+                              [31m-[0m[0m "cpu"    = "500m"
+                              [31m-[0m[0m "memory" = "512Mi"
+                            } [90m-> null[0m[0m
+                          [31m-[0m[0m requests = {
+                              [31m-[0m[0m "cpu"    = "100m"
+                              [31m-[0m[0m "memory" = "128Mi"
+                            } [90m-> null[0m[0m
+                        }
+
+                      [31m-[0m[0m volume_mount {
+                          [31m-[0m[0m mount_path        = "/var/lib/postgresql/data" [90m-> null[0m[0m
+                          [31m-[0m[0m mount_propagation = "None" [90m-> null[0m[0m
+                          [31m-[0m[0m name              = "postgres-data" [90m-> null[0m[0m
+                          [31m-[0m[0m read_only         = false [90m-> null[0m[0m
+                            [90m# (2 unchanged attributes hidden)[0m[0m
+                        }
+                    }
+
+                  [31m-[0m[0m volume {
+                      [31m-[0m[0m name = "postgres-data" [90m-> null[0m[0m
+
+                      [31m-[0m[0m persistent_volume_claim {
+                          [31m-[0m[0m claim_name = "postgres-data" [90m-> null[0m[0m
+                          [31m-[0m[0m read_only  = false [90m-> null[0m[0m
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+[1mPlan:[0m [0m0 to add, 0 to change, 8 to destroy.
+
+Changes to Outputs:
+  [31m-[0m[0m local_access_url = "http://localhost:8080" [90m-> null[0m[0m
+  [31m-[0m[0m namespace        = "rocketbench" [90m-> null[0m[0m
+  [31m-[0m[0m service_name     = "rocketbench" [90m-> null[0m[0m
+[0m[1mkubernetes_service_v1.app: Destroying... [id=rocketbench/rocketbench][0m[0m
+[0m[1mkubernetes_deployment_v1.app: Destroying... [id=rocketbench/rocketbench][0m[0m
+[0m[1mkubernetes_deployment_v1.app: Destruction complete after 0s[0m
+[0m[1mkubernetes_config_map_v1.app: Destroying... [id=rocketbench/rocketbench-config][0m[0m
+[0m[1mkubernetes_service_v1.app: Destruction complete after 0s[0m
+[0m[1mkubernetes_config_map_v1.app: Destruction complete after 0s[0m
+[0m[1mkubernetes_stateful_set_v1.postgres: Destroying... [id=rocketbench/postgres][0m[0m
+[0m[1mkubernetes_stateful_set_v1.postgres: Destruction complete after 0s[0m
+[0m[1mkubernetes_persistent_volume_claim_v1.postgres: Destroying... [id=rocketbench/postgres-data][0m[0m
+[0m[1mkubernetes_secret_v1.postgres: Destroying... [id=rocketbench/rocketbench-postgres][0m[0m
+[0m[1mkubernetes_service_v1.postgres: Destroying... [id=rocketbench/postgres][0m[0m
+[0m[1mkubernetes_secret_v1.postgres: Destruction complete after 0s[0m
+[0m[1mkubernetes_service_v1.postgres: Destruction complete after 0s[0m
+[0m[1mkubernetes_persistent_volume_claim_v1.postgres: Destruction complete after 4s[0m
+[0m[1mkubernetes_namespace_v1.rocketbench: Destroying... [id=rocketbench][0m[0m
+[0m[1mkubernetes_namespace_v1.rocketbench: Destruction complete after 6s[0m
+[0m[1m[32m
+Destroy complete! Resources: 8 destroyed.[0m
